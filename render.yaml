@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tapconnet
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tapconnet-db
+          property: connectionString
+      - key: INVITE_CODE
+        sync: false
+databases:
+  - name: tapconnet-db
+    plan: free
+    region: singapore
+    databaseName: tapconnet
+    user: tapconnet
+    ipAllowList: []
